@@ -1,0 +1,146 @@
+<!doctype html>
+<html>
+  <head>
+    <title>CureMD</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <h1>CureMD</h1>
+
+    <div class="main">
+      <button onclick="showRegisterPatient()">Register Patient</button>
+      <button onclick="showPatients()">View Patients</button>
+
+      <button onclick="showRegisterVisit()">Register Visit</button>
+      <button onclick="showVisits()">View Visits</button>
+
+      <button onclick="downloadLogs()">view Logs</button>
+    </div>
+
+    <!-- patient registration -->
+    <div id="registerPatientSection" class="section">
+      <h2>Register Patient</h2>
+
+      <label for="patientName">Patient Name</label>
+      <input type="text" id="patientName" placeholder="Patient Name" />
+
+      <label for="patientAge">Age</label>
+      <input type="number" id="patientAge" placeholder="Age" />
+
+      <label for="patientGender">Gender</label>
+      <select id="patientGender">
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="patientEmail">Email</label>
+      <input type="email" id="patientEmail" placeholder="Email" />
+
+      <br /><br />
+
+      <button onclick="addPatient()">Submit</button>
+    </div>
+
+    <!-- patient list -->
+    <div id="patientsSection" class="section">
+      <h2>Patients List</h2>
+
+      <input
+        type="text"
+        id="searchPatient"
+        placeholder="Search Patient"
+        oninput="displayPatients()"
+      />
+
+      <table border="1">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody id="patientsTable"></tbody>
+      </table>
+    </div>
+
+    <!-- visit registration-->
+    <div id="registerVisitSection" class="section">
+      <h2>Register Visit</h2>
+
+      <label for="visitPatientId">Patient</label>
+      <select id="visitPatientId">
+        <option value="">Select Patient</option>
+      </select>
+
+      <label for="doctorName">Doctor Name</label>
+      <input type="text" id="doctorName" placeholder="Doctor Name" />
+
+      <label for="nextVisitDate">Next Visit Date</label>
+      <input
+        type="datetime-local"
+        id="nextVisitDate"
+        placeholder="Next Visit Date"
+      />
+
+      <label for="visitStatus">Status</label>
+      <select id="visitStatus">
+        <option value="">Select Status</option>
+        <option value="Scheduled">Scheduled</option>
+        <option value="Completed">Completed</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
+
+      <label for="diagnosis">Diagnosis</label>
+      <input type="text" id="diagnosis" placeholder="Diagnosis" />
+
+      <label for="prescriptionNotes">Prescription Notes</label>
+      <input
+        type="text"
+        id="prescriptionNotes"
+        placeholder="Prescription Notes"
+      />
+
+      <br /><br />
+
+      <button onclick="addVisit()">Register Visit</button>
+    </div>
+
+    <!-- visitlist -->
+    <div id="visitsSection" class="section">
+      <h2>Patient Visits</h2>
+
+      <input
+        type="text"
+        id="searchVisit"
+        placeholder="Search Patient Visits"
+        oninput="displayVisits()"
+      />
+
+      <table border="1">
+        <thead>
+          <tr>
+            <th>Patient Name</th>
+            <th>Patient Email</th>
+            <th>Date</th>
+            <th>Doctor</th>
+            <th>Next Visit Date</th>
+            <th>Status</th>
+            <th>Diagnosis</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody id="visitsTable"></tbody>
+      </table>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
